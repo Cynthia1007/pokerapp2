@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Texas Hold'em</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel hero" id="join-panel">
+        <p class="eyebrow">Texas Hold'em</p>
+        <h1>ブラウザで遊べるポーカー対戦</h1>
+        <p class="lead">
+          2人用のテキサスホールデムです。名前を入れて参加すると、相手がそろい次第そのままゲームが始まります。
+        </p>
+        <form id="join-form" class="join-form">
+          <label for="name">プレイヤー名</label>
+          <input id="name" name="name" maxlength="24" placeholder="たとえば Cynthia" required />
+          <button type="submit">テーブルに参加</button>
+        </form>
+        <p class="error" id="join-error"></p>
+      </section>
+
+      <section class="game hidden" id="game-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Hand <span id="hand-number">0</span></p>
+            <h2 id="phase-label">待機中</h2>
+          </div>
+          <div class="pill-group">
+            <span class="pill">Pot <strong id="pot">0</strong></span>
+            <span class="pill">Current Bet <strong id="current-bet">0</strong></span>
+          </div>
+        </header>
+
+        <section class="layout">
+          <article class="table panel">
+            <div class="status-line">
+              <span id="turn-indicator">参加者を待っています</span>
+              <span id="last-event"></span>
+            </div>
+            <div class="board-zone">
+              <h3>コミュニティカード</h3>
+              <div class="cards" id="board-cards"></div>
+            </div>
+            <div class="versus">
+              <section class="seat seat-opponent">
+                <h3 id="opponent-name">Opponent</h3>
+                <div class="stack" id="opponent-stack"></div>
+                <div class="cards" id="opponent-cards"></div>
+              </section>
+              <section class="seat seat-you">
+                <h3 id="your-name">You</h3>
+                <div class="stack" id="your-stack"></div>
+                <div class="cards" id="your-cards"></div>
+              </section>
+            </div>
+          </article>
+
+          <aside class="sidebar">
+            <section class="panel">
+              <h3>テーブル状況</h3>
+              <div id="player-list" class="player-list"></div>
+            </section>
+
+            <section class="panel">
+              <h3>初心者向けヒント</h3>
+              <p id="tip-text">自分のターンになると、ここに操作のヒントが表示されます。</p>
+            </section>
+
+            <section class="panel action-panel">
+              <h3>アクション</h3>
+              <div class="action-info">
+                <span>コール必要額: <strong id="to-call">0</strong></span>
+                <span>最低レイズ合計額: <strong id="min-raise">0</strong></span>
+              </div>
+              <div class="actions">
+                <button data-action="check">Check</button>
+                <button data-action="call">Call</button>
+                <button data-action="fold">Fold</button>
+              </div>
+              <div class="raise-box">
+                <label for="raise-to">Raise To</label>
+                <input id="raise-to" type="number" min="0" step="1" />
+                <button id="raise-button">Raise</button>
+              </div>
+              <p class="error" id="action-error"></p>
+            </section>
+
+            <section class="panel result-panel">
+              <h3>結果</h3>
+              <p id="result-message">ショーダウン後に結果が表示されます。</p>
+              <p id="result-explanation" class="muted"></p>
+              <div id="showdown-hands" class="showdown-hands"></div>
+              <div class="continue-buttons">
+                <button id="play-again">もう1ハンド遊ぶ</button>
+                <button id="leave-table" class="secondary">ここで終了</button>
+              </div>
+            </section>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
